@@ -1,0 +1,108 @@
+<Window x:Class="AFKTOOL.WPF.Dialogs.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AFKTOOL.WPF.Controls"
+        Title="AFKTOOL" Width="430" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Topmost="True"
+        Loaded="Window_Loaded" KeyDown="Window_KeyDown">
+    <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1" CornerRadius="14" Padding="20,16,20,18">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.65" Color="Black"/>
+        </Border.Effect>
+        <StackPanel>
+            <Grid>
+                <TextBlock Text="Настройки" Style="{StaticResource CardText}"
+                           FontFamily="Segoe UI Semibold" FontSize="15"
+                           MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
+                <Button Style="{StaticResource PresetDeleteButton}" Content="×"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Click="Close_Click"/>
+            </Grid>
+
+            <TextBlock Text="ЗАПУСК" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+            <controls:SwitchRow x:Name="AutostartSwitch" Margin="0,8,0,0"
+                                Label="Запускать вместе с Windows"
+                                Hint="При входе в Windows появится запрос прав администратора"/>
+            <controls:SwitchRow x:Name="MinimizedSwitch" Margin="0,10,0,0"
+                                Label="Открывать свёрнутой"
+                                Hint="При автозапуске с Windows окно будет свёрнуто в панель задач"/>
+            <TextBlock x:Name="AutostartError" Style="{StaticResource ErrorText}"
+                       Margin="0,6,0,0" Visibility="Collapsed"/>
+
+            <TextBlock Text="ИНТЕРФЕЙС" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Язык" Style="{StaticResource CardText}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="LanguageCombo" Grid.Column="1" Width="180" Height="32"
+                          Style="{StaticResource DarkComboBox}"
+                          SelectionChanged="LanguageCombo_SelectionChanged"/>
+            </Grid>
+            <controls:SwitchRow x:Name="OverlaySwitch" Margin="0,10,0,0"
+                                Label="Показывать мини-оверлей"
+                                Hint="Маленькое окно с таймером поверх игры"/>
+
+            <TextBlock Text="ГОРЯЧИЕ КЛАВИШИ" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Старт / стоп" Style="{StaticResource CardText}" VerticalAlignment="Center"/>
+                <Button x:Name="HotkeyToggleButton" Grid.Column="1" Tag="toggle"
+                        Style="{StaticResource GhostButton}" Height="30" Width="190"
+                        HorizontalContentAlignment="Center" Click="HotkeyEdit_Click"/>
+            </Grid>
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Пауза" Style="{StaticResource CardText}" VerticalAlignment="Center"/>
+                <Button x:Name="HotkeyPauseButton" Grid.Column="1" Tag="pause"
+                        Style="{StaticResource GhostButton}" Height="30" Width="190"
+                        HorizontalContentAlignment="Center" Click="HotkeyEdit_Click"/>
+            </Grid>
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Паник-стоп" Style="{StaticResource CardText}" VerticalAlignment="Center"/>
+                <Button x:Name="HotkeyPanicButton" Grid.Column="1" Tag="panic"
+                        Style="{StaticResource GhostButton}" Height="30" Width="190"
+                        HorizontalContentAlignment="Center" Click="HotkeyEdit_Click"/>
+            </Grid>
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Оверлей" Style="{StaticResource CardText}" VerticalAlignment="Center"/>
+                <Button x:Name="HotkeyOverlayButton" Grid.Column="1" Tag="overlay"
+                        Style="{StaticResource GhostButton}" Height="30" Width="190"
+                        HorizontalContentAlignment="Center" Click="HotkeyEdit_Click"/>
+            </Grid>
+
+            <TextBlock Text="ДАННЫЕ" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="Экспорт" Style="{StaticResource GhostButton}" Width="120" Click="Export_Click"/>
+                <Button Content="Импорт" Style="{StaticResource GhostButton}" Width="120"
+                        Margin="8,0,0,0" Click="Import_Click"/>
+            </StackPanel>
+
+            <TextBlock Text="СКОРО" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+            <TextBlock Text="Здесь появятся другие настройки."
+                       Style="{StaticResource HintText}" Margin="0,6,0,0"/>
+
+            <Button Content="Закрыть" Style="{StaticResource GhostButton}"
+                    Width="100" HorizontalAlignment="Right" Margin="0,20,0,0"
+                    Click="Close_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

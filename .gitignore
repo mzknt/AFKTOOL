@@ -1,0 +1,23 @@
+# Build results
+bin/
+obj/
+publish/
+dist/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Debug / logs
+*.pdb
+*.log
+crash.log
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

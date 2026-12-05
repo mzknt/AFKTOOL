@@ -1,0 +1,37 @@
+<Window x:Class="AFKTOOL.WPF.Dialogs.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AFKTOOL" Width="380" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Topmost="True"
+        KeyDown="Window_KeyDown">
+    <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="14" Padding="20,16,20,18">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.65" Color="Black"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <TextBlock x:Name="TitleText" Style="{StaticResource CardText}"
+                           FontFamily="Segoe UI Semibold" FontSize="14"
+                           MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
+                <Button Style="{StaticResource PresetDeleteButton}" Content="×"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Click="No_Click"/>
+            </Grid>
+            <TextBlock x:Name="MessageText" Grid.Row="1" Style="{StaticResource CardMutedText}"
+                       TextWrapping="Wrap" Margin="0,12,0,0" FontSize="12"/>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button x:Name="NoButton" Style="{StaticResource GhostButton}" Content="Нет"
+                        Width="86" Click="No_Click"/>
+                <Button x:Name="YesButton" Style="{StaticResource AccentButton}" Content="Да"
+                        Width="86" Margin="8,0,0,0" Click="Yes_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
