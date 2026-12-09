@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
@@ -11,11 +12,53 @@ public partial class App : Application
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "AFKTOOL", "crash.log");
 
+    private Mutex? _singleInstance;
+
     public App()
     {
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
         TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+    }
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        try
+        {
+            _singleInstance = new Mutex(true, "AFKTOOL_SINGLE_INSTANCE", out var created);
+            if (!created)
+            {
+                MessageBox.Show(
+                    "AFKTOOL уже запущен.\nОткрой его из иконки в трее.",
+                    "AFKTOOL", MessageBoxButton.OK, MessageBoxImage.Information);
+                Shutdown();
+                return;
+            }
+        }
+        catch
+        {
+            // если mutex недоступен — просто запускаемся
+        }
+
+        base.OnStartup(e);
+        var window = new MainWindow();
+        MainWindow = window;
+        window.Show();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try
+        {
+            _singleInstance?.ReleaseMutex();
+        }
+        catch
+        {
+            // ignore
+        }
+        _singleInstance?.Dispose();
+        _singleInstance = null;
+        base.OnExit(e);
     }
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)

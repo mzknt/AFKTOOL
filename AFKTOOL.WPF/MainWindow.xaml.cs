@@ -37,6 +37,7 @@ public partial class MainWindow : Window
     private OverlayWindow? _overlay;
     private bool _exiting;
     private bool _trayMenuOpen;
+    private double _lastOverlayToggle;
 
     private bool _running;
     private bool _paused;
@@ -539,6 +540,12 @@ public partial class MainWindow : Window
 
     private void ToggleOverlay()
     {
+        var now = Now;
+        if (now - _lastOverlayToggle < 0.45)
+        {
+            return;
+        }
+        _lastOverlayToggle = now;
         _settings.OverlayEnabled = !_settings.OverlayEnabled;
         ApplyOverlayVisibility();
         SaveSettings();
