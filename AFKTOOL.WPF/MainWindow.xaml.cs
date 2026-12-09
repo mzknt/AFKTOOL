@@ -475,7 +475,7 @@ public partial class MainWindow : Window
     private void ExitApplication()
     {
         _exiting = true;
-        Close();
+        Application.Current.Shutdown();
     }
 
     private void ShowTrayMenu()
