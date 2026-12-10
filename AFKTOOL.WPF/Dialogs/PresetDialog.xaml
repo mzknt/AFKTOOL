@@ -6,7 +6,7 @@
         ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" Topmost="True"
         KeyDown="Window_KeyDown" Loaded="Window_Loaded">
-    <Border Style="{StaticResource DialogBorder}">
+    <Border Style="{DynamicResource DialogBorder}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -16,25 +16,25 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
-                <TextBlock Text="Новый пресет" Style="{StaticResource CardText}"
+                <TextBlock Text="Новый пресет" Style="{DynamicResource CardText}"
                            FontFamily="Segoe UI Semibold" FontSize="14"
                            MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
-                <Button Style="{StaticResource PresetDeleteButton}" Content="×"
+                <Button Style="{DynamicResource PresetDeleteButton}" Content="×"
                         HorizontalAlignment="Right" VerticalAlignment="Top"
                         Click="Cancel_Click"/>
             </Grid>
-            <TextBlock Grid.Row="1" Text="Название пресета" Style="{StaticResource CardMutedText}"
+            <TextBlock Grid.Row="1" Text="Название пресета" Style="{DynamicResource CardMutedText}"
                        Margin="0,16,0,0"/>
-            <TextBox x:Name="NameBox" Grid.Row="2" Style="{StaticResource DarkTextBox}"
+            <TextBox x:Name="NameBox" Grid.Row="2" Style="{DynamicResource DarkTextBox}"
                      Height="34" Margin="0,6,0,0"/>
-            <TextBlock x:Name="ErrorText" Grid.Row="3" Style="{StaticResource ErrorText}"
+            <TextBlock x:Name="ErrorText" Grid.Row="3" Style="{DynamicResource ErrorText}"
                        Margin="0,6,0,0" Visibility="Collapsed"/>
             <StackPanel Grid.Row="4" Margin="0,16,0,0">
                 <TextBlock Text="Сохранятся клавиши, интервалы, настройки мыши, режим и привязка к окну игры."
-                           Style="{StaticResource HintText}"/>
+                           Style="{DynamicResource HintText}"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-                    <Button Style="{StaticResource GhostButton}" Content="Отмена" Width="90" Click="Cancel_Click"/>
-                    <Button Style="{StaticResource AccentButton}" Content="Сохранить" Width="120"
+                    <Button Style="{DynamicResource GhostButton}" Content="Отмена" Width="90" Click="Cancel_Click"/>
+                    <Button Style="{DynamicResource AccentButton}" Content="Сохранить" Width="120"
                             Margin="8,0,0,0" Click="Save_Click"/>
                 </StackPanel>
             </StackPanel>

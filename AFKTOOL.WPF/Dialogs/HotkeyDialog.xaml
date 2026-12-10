@@ -6,7 +6,7 @@
         ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" Topmost="True"
         KeyDown="Window_KeyDown" Loaded="Window_Loaded">
-    <Border Style="{StaticResource DialogBorder}">
+    <Border Style="{DynamicResource DialogBorder}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -16,21 +16,21 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
-                <TextBlock Text="Горячая клавиша" Style="{StaticResource CardText}"
+                <TextBlock Text="Горячая клавиша" Style="{DynamicResource CardText}"
                            FontFamily="Segoe UI Semibold" FontSize="14"
                            MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
-                <Button Style="{StaticResource PresetDeleteButton}" Content="×"
+                <Button Style="{DynamicResource PresetDeleteButton}" Content="×"
                         HorizontalAlignment="Right" VerticalAlignment="Top"
                         Click="Cancel_Click"/>
             </Grid>
-            <TextBlock Grid.Row="1" Text="Нажми новое сочетание" Style="{StaticResource CardText}"
+            <TextBlock Grid.Row="1" Text="Нажми новое сочетание" Style="{DynamicResource CardText}"
                        FontFamily="Segoe UI Semibold" FontSize="14" Margin="0,16,0,0"/>
-            <TextBlock x:Name="PreviewText" Grid.Row="2" Text="…" Style="{StaticResource BigTimeText}"
+            <TextBlock x:Name="PreviewText" Grid.Row="2" Text="…" Style="{DynamicResource BigTimeText}"
                        FontSize="24" Margin="0,10,0,0"/>
             <TextBlock Grid.Row="3" Text="Например: F2 или Ctrl + Shift + K"
-                       Style="{StaticResource CardMutedText}" Margin="0,4,0,0"/>
+                       Style="{DynamicResource CardMutedText}" Margin="0,4,0,0"/>
             <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-                <Button Style="{StaticResource GhostButton}" Content="Отмена" Width="90" Click="Cancel_Click"/>
+                <Button Style="{DynamicResource GhostButton}" Content="Отмена" Width="90" Click="Cancel_Click"/>
             </StackPanel>
         </Grid>
     </Border>

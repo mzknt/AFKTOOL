@@ -22,6 +22,10 @@ public partial class SettingsDialog : Window
         _onImport = onImport;
 
         _loading = true;
+        var theme = ThemeService.Normalize(settings.Theme);
+        ThemeCombo.SelectedItem = ThemeCombo.Items.OfType<ComboBoxItem>()
+            .FirstOrDefault(item => string.Equals(item.Tag as string, theme, StringComparison.OrdinalIgnoreCase))
+            ?? ThemeCombo.Items[0];
         LanguageCombo.ItemsSource = new[] { "Русский", "English" };
         LanguageCombo.SelectedIndex = settings.Language == "en" ? 1 : 0;
         AutostartSwitch.IsChecked = AutostartService.IsEnabled();
@@ -101,6 +105,22 @@ public partial class SettingsDialog : Window
             return;
         }
         _settings.OverlayEnabled = OverlaySwitch.IsChecked == true;
+        _onChanged();
+    }
+
+    private void ThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading || ThemeCombo.SelectedItem is not ComboBoxItem { Tag: string theme })
+        {
+            return;
+        }
+        theme = ThemeService.Normalize(theme);
+        if (_settings.Theme == theme)
+        {
+            return;
+        }
+        _settings.Theme = theme;
+        ThemeService.Apply(theme);
         _onChanged();
     }
 

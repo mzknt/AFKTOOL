@@ -26,6 +26,7 @@ public partial class KeyCaptureBox : UserControl
     public KeyCaptureBox()
     {
         InitializeComponent();
+        ThemeService.Changed += (_, _) => UpdateVisual();
         _timer.Tick += (_, _) =>
         {
             _timer.Stop();

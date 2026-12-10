@@ -13,16 +13,16 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Label, ElementName=Root}" Style="{StaticResource CardText}"/>
+                <TextBlock Text="{Binding Label, ElementName=Root}" Style="{DynamicResource CardText}"/>
                 <TextBlock x:Name="HintText" Text="{Binding Hint, ElementName=Root}"
-                           Style="{StaticResource CardMutedText}" TextWrapping="Wrap" Margin="0,2,0,0"
+                           Style="{DynamicResource CardMutedText}" TextWrapping="Wrap" Margin="0,2,0,0"
                            Visibility="Collapsed"/>
             </StackPanel>
-            <CheckBox x:Name="Switch" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"
+            <CheckBox x:Name="Switch" Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}"
                       VerticalAlignment="Center" Margin="12,0,0,0"
                       IsChecked="{Binding IsChecked, ElementName=Root, Mode=TwoWay}"
                       Checked="Switch_OnChecked" Unchecked="Switch_OnUnchecked"/>
         </Grid>
-        <Border Grid.Row="1" Style="{StaticResource Rule}" Margin="0,9,0,0"/>
+        <Border Grid.Row="1" Style="{DynamicResource Rule}" Margin="0,9,0,0"/>
     </Grid>
 </UserControl>

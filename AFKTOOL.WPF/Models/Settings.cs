@@ -32,6 +32,7 @@ public sealed class Settings
     public bool AutoStop { get; set; }
     public bool OverlayEnabled { get; set; }
     public string Language { get; set; } = "ru";
+    public string Theme { get; set; } = "graphite";
     public bool Autostart { get; set; }
     public bool StartMinimized { get; set; }
     public List<CustomPresetData> CustomPresets { get; set; } = new();

@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using AFKTOOL.WPF.Services;
 
 namespace AFKTOOL.WPF;
 
@@ -42,6 +43,8 @@ public partial class App : Application
         }
 
         base.OnStartup(e);
+        var startupSettings = SettingsStore.Load();
+        ThemeService.Apply(startupSettings.Theme);
         var window = new MainWindow();
         MainWindow = window;
         window.Show();

@@ -7,6 +7,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 using AFKTOOL.WPF.Controls;
 using AFKTOOL.WPF.Dialogs;
@@ -38,6 +39,7 @@ public partial class MainWindow : Window
     private bool _exiting;
     private bool _trayMenuOpen;
     private double _lastOverlayToggle;
+    private string _statusBrushKey = "MutedBrush";
 
     private bool _running;
     private bool _paused;
@@ -91,6 +93,7 @@ public partial class MainWindow : Window
         UpdatePresets();
         UpdateAdminBar();
         LocalizationService.Apply(this);
+        ThemeService.Changed += Theme_Changed;
 
         _timer.Tick += Timer_Tick;
         _autosaveTimer.Tick += (_, _) =>
@@ -255,7 +258,6 @@ public partial class MainWindow : Window
         _hwnd = new WindowInteropHelper(this).Handle;
         _source = HwndSource.FromHwnd(_hwnd);
         _source?.AddHook(WndProc);
-        NativeMethods.SetDarkTitleBar(_hwnd);
         _trayIcon = new TrayIconService(_hwnd, NativeMethods.WM_TRAYICON, "AFKTOOL");
         _trayIcon.Show();
         RegisterHotkeys();
@@ -411,6 +413,7 @@ public partial class MainWindow : Window
 
     private void OnSettingsChanged()
     {
+        ThemeService.Apply(_settings.Theme);
         SaveSettings();
         LocalizationService.Apply(this);
         UpdatePresets();
@@ -421,6 +424,7 @@ public partial class MainWindow : Window
     private void OnSettingsImported(Settings imported)
     {
         _settings = imported;
+        ThemeService.Apply(_settings.Theme);
         LocalizationService.SetLanguage(_settings.Language);
         ApplySettingsToUi();
         if (_settings.Mini != _compact)
@@ -463,6 +467,11 @@ public partial class MainWindow : Window
     private void ApplyTopmost()
     {
         Topmost = _compact || AlwaysOnTopSwitch.IsChecked == true;
+    }
+
+    private void Theme_Changed(object? sender, EventArgs e)
+    {
+        StartButton.Style = (Style)FindResource(_running ? "StopButton" : "AccentButton");
     }
 
     private void UpdateAdminBar()
@@ -573,8 +582,7 @@ public partial class MainWindow : Window
 
     private void UpdateOverlayFromUi()
     {
-        _overlay?.SetStatus(StatusText.Text, BigTime.Text, SubTime.Text,
-            (Brush)StatusText.Foreground);
+        _overlay?.SetStatus(StatusText.Text, BigTime.Text, SubTime.Text, _statusBrushKey);
     }
 
     private void RestartAsAdmin_Click(object sender, RoutedEventArgs e)
@@ -1754,11 +1762,11 @@ public partial class MainWindow : Window
 
     private void SetStatus(string text, string brushKey)
     {
+        _statusBrushKey = brushKey;
         text = LocalizationService.Tr(text);
-        var brush = (Brush)FindResource(brushKey);
         StatusText.Text = text;
-        StatusText.Foreground = brush;
-        StatusDot.Fill = brush;
+        StatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+        StatusDot.SetResourceReference(Shape.FillProperty, brushKey);
         _trayIcon?.UpdateTooltip($"AFKTOOL — {text}");
     }
 
@@ -1792,7 +1800,7 @@ public partial class MainWindow : Window
     {
         text = LocalizationService.Tr(text);
         InfoText.Text = text;
-        InfoText.Foreground = (Brush)FindResource(brushKey);
+        InfoText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
         _toastTimer.Stop();
         if (seconds > 0)
         {

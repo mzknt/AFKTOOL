@@ -1,11 +1,11 @@
-﻿<Window x:Class="AFKTOOL.WPF.MainWindow"
+<Window x:Class="AFKTOOL.WPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:AFKTOOL.WPF.Controls"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="AFKTOOL" Width="860" Height="720"
         WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BgBrush}" Icon="afktool.ico"
+        Background="{DynamicResource BgBrush}" Icon="afktool.ico"
         FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True"
         SourceInitialized="Window_SourceInitialized"
         Loaded="Window_Loaded" Closing="Window_Closing">
@@ -22,8 +22,8 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок окна -->
-        <Border Grid.Row="0" Background="{StaticResource BgSoftBrush}"
-                BorderBrush="{StaticResource BorderSoftBrush}" BorderThickness="0,0,0,1"
+        <Border Grid.Row="0" Background="{DynamicResource BgSoftBrush}"
+                BorderBrush="{DynamicResource BorderSoftBrush}" BorderThickness="0,0,0,1"
                 MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <Grid Height="40" Margin="14,0,8,0">
                 <Grid.ColumnDefinitions>
@@ -32,32 +32,32 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Width="24" Height="24" Background="{StaticResource AccentBrush}"
+                <Border Width="24" Height="24" Background="{DynamicResource AccentBrush}"
                         CornerRadius="2" VerticalAlignment="Center">
-                    <TextBlock Text="A" Foreground="{StaticResource AccentInkBrush}"
+                    <TextBlock Text="A" Foreground="{DynamicResource AccentInkBrush}"
                                FontFamily="Consolas" FontWeight="Bold" FontSize="13"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 
                 <StackPanel Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center"
                             Orientation="Horizontal">
-                    <TextBlock Text="AFKTOOL" Style="{StaticResource BrandText}" FontSize="13"/>
+                    <TextBlock Text="AFKTOOL" Style="{DynamicResource BrandText}" FontSize="13"/>
                     <TextBlock x:Name="TaglineText" Text="анти-AFK помощник · v3.0"
-                               Style="{StaticResource TagText}" FontSize="9"
+                               Style="{DynamicResource TagText}" FontSize="9"
                                Margin="10,2,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="CompactButton" Content="Компактно" Style="{StaticResource GhostButton}"
+                    <Button x:Name="CompactButton" Content="Компактно" Style="{DynamicResource GhostButton}"
                             Width="98" Height="26" FontSize="10.5" Click="CompactButton_Click"/>
-                    <Button x:Name="SettingsButton" Content="⚙" Style="{StaticResource IconButton}"
+                    <Button x:Name="SettingsButton" Content="⚙" Style="{DynamicResource IconButton}"
                             Width="26" Height="26" FontSize="13" Margin="5,0,0,0"
                             Click="SettingsButton_Click" ToolTip="Настройки"/>
-                    <Border Width="1" Height="16" Background="{StaticResource BorderBrush}"
+                    <Border Width="1" Height="16" Background="{DynamicResource BorderBrush}"
                             Margin="8,0" VerticalAlignment="Center"/>
-                    <Button Content="–" Style="{StaticResource WindowButton}"
+                    <Button Content="–" Style="{DynamicResource WindowButton}"
                             Click="MinimizeButton_Click" ToolTip="Свернуть"/>
-                    <Button Content="×" Style="{StaticResource CloseWindowButton}"
+                    <Button Content="×" Style="{DynamicResource CloseWindowButton}"
                             Click="CloseButton_Click" ToolTip="Закрыть"/>
                 </StackPanel>
             </Grid>
@@ -70,15 +70,15 @@
             </Grid.RowDefinitions>
 
             <!-- Предупреждение о правах -->
-            <Border x:Name="AdminBar" Grid.Row="0" Background="{StaticResource WarnBgBrush}"
-                    BorderBrush="#5A4724" BorderThickness="1" CornerRadius="2"
+            <Border x:Name="AdminBar" Grid.Row="0" Background="{DynamicResource WarnBgBrush}"
+                    BorderBrush="{DynamicResource WarnBorderBrush}" BorderThickness="1" CornerRadius="2"
                     Padding="10,7" Margin="0,0,0,12" Visibility="Collapsed">
                 <Grid>
                     <TextBlock x:Name="AdminWarningText"
                                Text="⚠ Нет прав администратора — игра может игнорировать нажатия"
-                               Foreground="{StaticResource WarnBrush}" FontSize="10.5"
+                               Foreground="{DynamicResource WarnBrush}" FontSize="10.5"
                                VerticalAlignment="Center"/>
-                    <Button Content="Перезапустить от админа" Style="{StaticResource GhostButton}"
+                    <Button Content="Перезапустить от админа" Style="{DynamicResource GhostButton}"
                             Height="26" HorizontalAlignment="Right" Click="RestartAsAdmin_Click"/>
                 </Grid>
             </Border>
@@ -99,7 +99,7 @@
                 </Grid.RowDefinitions>
 
                 <!-- Статус -->
-                <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+                <Border Grid.Row="0" Style="{DynamicResource CardBorder}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -112,28 +112,28 @@
                         </Grid.RowDefinitions>
 
                         <Grid Grid.Row="0">
-                            <TextBlock Text="СОСТОЯНИЕ" Style="{StaticResource SectionText}"
+                            <TextBlock Text="СОСТОЯНИЕ" Style="{DynamicResource SectionText}"
                                        VerticalAlignment="Center"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                         VerticalAlignment="Center">
                                 <Ellipse x:Name="StatusDot" Width="7" Height="7"
-                                         Fill="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                         Fill="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="StatusText" Text="Готов к запуску"
-                                           Style="{StaticResource StatusText}" Margin="7,0,0,0"
+                                           Style="{DynamicResource StatusText}" Margin="7,0,0,0"
                                            MaxWidth="170" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </Grid>
 
                         <TextBlock x:Name="BigTime" Grid.Row="1" Text="00:00"
-                                   Style="{StaticResource BigTimeText}" Margin="0,6,0,0"/>
+                                   Style="{DynamicResource BigTimeText}" Margin="0,6,0,0"/>
                         <TextBlock x:Name="SubTime" Grid.Row="2" Text="таймер не запущен"
-                                   Style="{StaticResource HintText}" MinHeight="15"/>
+                                   Style="{DynamicResource HintText}" MinHeight="15"/>
 
-                        <ProgressBar x:Name="Progress" Grid.Row="3" Style="{StaticResource DarkProgressBar}"
+                        <ProgressBar x:Name="Progress" Grid.Row="3" Style="{DynamicResource DarkProgressBar}"
                                      Minimum="0" Maximum="100" Value="0" Margin="0,12,0,12"/>
 
                         <Button x:Name="StartButton" Grid.Row="4" Content="▶  Запустить"
-                                Style="{StaticResource AccentButton}" Height="44"
+                                Style="{DynamicResource AccentButton}" Height="44"
                                 Click="StartButton_Click"/>
 
                         <Grid Grid.Row="5" Margin="0,6,0,0">
@@ -142,21 +142,21 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Button x:Name="TestButton" Grid.Column="0" Content="Тест"
-                                    Style="{StaticResource GhostButton}" Height="32" Margin="0,0,3,0"
+                                    Style="{DynamicResource GhostButton}" Height="32" Margin="0,0,3,0"
                                     Click="TestButton_Click"/>
                             <Button x:Name="PauseButton" Grid.Column="1" Content="Пауза"
-                                    Style="{StaticResource GhostButton}" Height="32" Margin="3,0,0,0"
+                                    Style="{DynamicResource GhostButton}" Height="32" Margin="3,0,0,0"
                                     IsEnabled="False" Click="PauseButton_Click"/>
                         </Grid>
 
-                        <TextBlock x:Name="InfoText" Grid.Row="6" Style="{StaticResource HintText}"
+                        <TextBlock x:Name="InfoText" Grid.Row="6" Style="{DynamicResource HintText}"
                                    FontFamily="Consolas" FontSize="9.5"
                                    Margin="0,7,0,0" MinHeight="14"/>
                     </Grid>
                 </Border>
 
                 <!-- Горячая клавиша -->
-                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,8,0,0"
+                <Border Grid.Row="1" Style="{DynamicResource CardBorder}" Margin="0,8,0,0"
                         Padding="14,10">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -164,11 +164,11 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="ГОРЯЧАЯ КЛАВИША" Style="{StaticResource SectionText}"/>
-                            <TextBlock Text="нажми, чтобы изменить" Style="{StaticResource HintText}"
+                            <TextBlock Text="ГОРЯЧАЯ КЛАВИША" Style="{DynamicResource SectionText}"/>
+                            <TextBlock Text="нажми, чтобы изменить" Style="{DynamicResource HintText}"
                                        Margin="0,2,0,0"/>
                         </StackPanel>
-                        <Button x:Name="HotkeyButton" Grid.Column="1" Style="{StaticResource KeyCapButton}"
+                        <Button x:Name="HotkeyButton" Grid.Column="1" Style="{DynamicResource KeyCapButton}"
                                 VerticalAlignment="Center" Click="HotkeyButton_Click"
                                 ToolTip="Изменить горячую клавишу">
                             <TextBlock x:Name="HotkeyValueText" Text="F2"
@@ -178,7 +178,7 @@
                 </Border>
 
                 <!-- Пресеты -->
-                <Border x:Name="PresetsPanel" Grid.Row="2" Style="{StaticResource CardBorder}"
+                <Border x:Name="PresetsPanel" Grid.Row="2" Style="{DynamicResource CardBorder}"
                         Margin="0,8,0,0" Padding="14,10,14,12">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -187,12 +187,12 @@
                         </Grid.RowDefinitions>
 
                         <Grid Grid.Row="0">
-                            <TextBlock Text="ПРЕСЕТЫ" Style="{StaticResource SectionText}"
+                            <TextBlock Text="ПРЕСЕТЫ" Style="{DynamicResource SectionText}"
                                        VerticalAlignment="Center"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="RestorePresetsButton" Content="↺" Style="{StaticResource IconButton}"
+                                <Button x:Name="RestorePresetsButton" Content="↺" Style="{DynamicResource IconButton}"
                                         Click="RestorePresets_Click" ToolTip="Вернуть встроенные пресеты"/>
-                                <Button x:Name="AddPresetButton" Content="+" Style="{StaticResource IconButton}"
+                                <Button x:Name="AddPresetButton" Content="+" Style="{DynamicResource IconButton}"
                                         Margin="4,0,0,0" Click="AddPreset_Click" ToolTip="Создать пресет"/>
                             </StackPanel>
                         </Grid>
@@ -204,7 +204,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Grid Margin="0,0,0,2">
-                                            <Button Style="{StaticResource PresetCardButton}" Tag="{Binding}"
+                                            <Button Style="{DynamicResource PresetCardButton}" Tag="{Binding}"
                                                     Click="Preset_Click">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -212,14 +212,14 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Text="{Binding DisplayName}"
-                                                               Style="{StaticResource PresetTitleText}"
+                                                               Style="{DynamicResource PresetTitleText}"
                                                                VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="1" Text="{Binding DisplaySub}"
-                                                               Style="{StaticResource PresetSubText}"
+                                                               Style="{DynamicResource PresetSubText}"
                                                                VerticalAlignment="Center" Margin="8,0,22,0"/>
                                                 </Grid>
                                             </Button>
-                                            <Button Content="×" Style="{StaticResource PresetDeleteButton}"
+                                            <Button Content="×" Style="{DynamicResource PresetDeleteButton}"
                                                     Tag="{Binding}" HorizontalAlignment="Right"
                                                     VerticalAlignment="Center" Margin="0,0,2,0"
                                                     Click="PresetDelete_Click"/>
@@ -234,10 +234,8 @@
 
             <!-- Правая колонка -->
             <Grid x:Name="RightPanel" Grid.Column="1">
-                <TabControl x:Name="MainTabs" Style="{StaticResource DarkTabControl}">
-                    <TabControl.ItemContainerStyle>
-                        <Style TargetType="TabItem" BasedOn="{StaticResource TabItemStyle}"/>
-                    </TabControl.ItemContainerStyle>
+                <TabControl x:Name="MainTabs" Style="{DynamicResource DarkTabControl}"
+                            ItemContainerStyle="{DynamicResource TabItemStyle}">
 
                     <!-- Клавиатура -->
                     <TabItem Header="Клавиатура">
@@ -245,7 +243,7 @@
                             <StackPanel x:Name="KeyboardPanel">
                                 <controls:SwitchRow x:Name="UseKeysSwitch" Label="Использовать клавиатуру"
                                                     Hint="Зажимает выбранные клавиши по расписанию"/>
-                                <TextBlock Text="КЛАВИШИ" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+                                <TextBlock Text="КЛАВИШИ" Style="{DynamicResource SectionText}" Margin="0,18,0,0"/>
                                 <controls:KeyCaptureBox x:Name="KeyCapture" Margin="0,6,0,0"/>
                                 <Grid Margin="0,14,0,0">
                                     <Grid.ColumnDefinitions>
@@ -253,12 +251,12 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Интервал" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Интервал" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="IntervalBox" Value="5" Step="1" Minimum="0"
                                                             Suffix="мин" Margin="0,4,0,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                                        <TextBlock Text="Удерживать" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Удерживать" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="HoldBox" Value="3" Step="1" Minimum="0"
                                                             Suffix="сек" Margin="0,4,0,0"/>
                                     </StackPanel>
@@ -266,7 +264,7 @@
                                 <controls:SwitchRow x:Name="BackSwitch" Margin="0,18,0,0"
                                                     Label="Возвращаться обратными клавишами"
                                                     Hint="W ↔ S, A ↔ D — вернёт персонажа примерно назад"/>
-                                <TextBlock Style="{StaticResource HintText}" Margin="0,12,0,0"
+                                <TextBlock Style="{DynamicResource HintText}" Margin="0,12,0,0"
                                            Text="Можно зажать несколько клавиш: нажми их одновременно или добавь по одной. Доступны буквы, цифры, space, shift, ctrl, alt, tab, enter, esc."/>
                             </StackPanel>
                         </ScrollViewer>
@@ -278,7 +276,7 @@
                             <StackPanel x:Name="MousePanel">
                                 <controls:SwitchRow x:Name="UseMouseSwitch" Label="Использовать мышь"
                                                     Hint="Двигает курсор и/или нажимает кнопку"/>
-                                <TextBlock Text="ДВИЖЕНИЕ" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+                                <TextBlock Text="ДВИЖЕНИЕ" Style="{DynamicResource SectionText}" Margin="0,18,0,0"/>
                                 <controls:SegmentedControl x:Name="MoveSegment" Margin="0,6,0,0"/>
                                 <Grid Margin="0,12,0,0">
                                     <Grid.ColumnDefinitions>
@@ -286,19 +284,19 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Размах" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Размах" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="AmplitudeBox" Value="120" Step="10" Minimum="1"
                                                             Suffix="px" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Grid>
-                                <TextBlock Text="КНОПКА" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+                                <TextBlock Text="КНОПКА" Style="{DynamicResource SectionText}" Margin="0,18,0,0"/>
                                 <controls:SegmentedControl x:Name="ButtonSegment" Margin="0,6,0,0"/>
                                 <Grid Margin="0,10,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="Режим" Style="{StaticResource CardMutedText}"
+                                    <TextBlock Text="Режим" Style="{DynamicResource CardMutedText}"
                                                VerticalAlignment="Center"/>
                                     <controls:SegmentedControl x:Name="ButtonModeSegment" Grid.Column="1"
                                                                Margin="12,0,0,0"/>
@@ -309,18 +307,18 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Интервал" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Интервал" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="MouseIntervalBox" Value="5" Step="1" Minimum="0"
                                                             Suffix="мин" Margin="0,4,0,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                                        <TextBlock Text="Удерживать" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Удерживать" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="MouseHoldBox" Value="3" Step="1" Minimum="0"
                                                             Suffix="сек" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Grid>
-                                <Border Style="{StaticResource Rule}" Margin="0,16,0,0"/>
-                                <TextBlock Style="{StaticResource HintText}" Margin="0,10,0,0"
+                                <Border Style="{DynamicResource Rule}" Margin="0,16,0,0"/>
+                                <TextBlock Style="{DynamicResource HintText}" Margin="0,10,0,0"
                                            Text="«Влево-вправо» и «Вверх-вниз» — плавное движение, «Круг» — вращение камеры. Движение возвращается в исходную точку."/>
                             </StackPanel>
                         </ScrollViewer>
@@ -332,22 +330,22 @@
                             <StackPanel x:Name="WindowPanel">
                                 <controls:SwitchRow x:Name="TargetSwitch" Label="Привязывать к окну игры"
                                                     Hint="Программа сама развернёт игру и вернёт прошлое окно"/>
-                                <TextBlock Text="ОКНО ИГРЫ" Style="{StaticResource SectionText}" Margin="0,18,0,0"/>
+                                <TextBlock Text="ОКНО ИГРЫ" Style="{DynamicResource SectionText}" Margin="0,18,0,0"/>
                                 <Grid Margin="0,6,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <ComboBox x:Name="WindowCombo" Height="32" Style="{StaticResource DarkComboBox}"/>
-                                    <Button Grid.Column="1" Content="↻" Style="{StaticResource GhostButton}"
+                                    <ComboBox x:Name="WindowCombo" Height="32" Style="{DynamicResource DarkComboBox}"/>
+                                    <Button Grid.Column="1" Content="↻" Style="{DynamicResource GhostButton}"
                                             Width="32" Height="32" Margin="6,0,0,0" Click="RefreshWindows_Click"/>
                                 </Grid>
-                                <Button Content="Взять активное окно" Style="{StaticResource GhostButton}"
+                                <Button Content="Взять активное окно" Style="{DynamicResource GhostButton}"
                                         Height="32" Margin="0,8,0,0" Click="GrabActiveWindow_Click"/>
                                 <controls:SwitchRow x:Name="ReturnSwitch" Margin="0,18,0,0"
                                                     Label="Возвращать прошлое окно"
                                                     Hint="После действий вернуть то, что было открыто до игры"/>
-                                <TextBlock Style="{StaticResource HintText}" Margin="0,12,0,0"
+                                <TextBlock Style="{DynamicResource HintText}" Margin="0,12,0,0"
                                            Text="Если привязка выключена, после старта есть 3 секунды, чтобы переключиться в игру."/>
                             </StackPanel>
                         </ScrollViewer>
@@ -357,7 +355,7 @@
                     <TabItem Header="Ещё">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel x:Name="MorePanel">
-                                <TextBlock Text="СИНХРОНИЗАЦИЯ" Style="{StaticResource SectionText}"/>
+                                <TextBlock Text="СИНХРОНИЗАЦИЯ" Style="{DynamicResource SectionText}"/>
                                 <controls:SegmentedControl x:Name="CoordSegment" Margin="0,6,0,0"/>
                                 <Grid Margin="0,12,0,0">
                                     <Grid.ColumnDefinitions>
@@ -365,14 +363,14 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Задержка мыши" Style="{StaticResource CardMutedText}"/>
+                                        <TextBlock Text="Задержка мыши" Style="{DynamicResource CardMutedText}"/>
                                         <controls:NumberBox x:Name="DelayBox" Value="0" Step="1" Minimum="0"
                                                             Suffix="сек" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Grid>
-                                <TextBlock Style="{StaticResource HintText}" Margin="0,8,0,0"
+                                <TextBlock Style="{DynamicResource HintText}" Margin="0,8,0,0"
                                            Text="«Независимо» — у каждого свой интервал. «Вместе» — мышь стартует вслед за клавиатурой через задержку."/>
-                                <TextBlock Text="ПОВЕДЕНИЕ" Style="{StaticResource SectionText}" Margin="0,20,0,0"/>
+                                <TextBlock Text="ПОВЕДЕНИЕ" Style="{DynamicResource SectionText}" Margin="0,20,0,0"/>
                                 <controls:SwitchRow x:Name="KeepAwakeSwitch" Margin="0,8,0,0"
                                                     Label="Не давать компьютеру уснуть"
                                                     Hint="Пока программа работает, Windows не уйдёт в сон"/>
@@ -385,8 +383,8 @@
                                 <controls:SwitchRow x:Name="AutoStopSwitch" Margin="0,8,0,0"
                                                     Label="Автостоп при потере фокуса"
                                                     Hint="Остановить, если игра закрыта или перестала быть активной"/>
-                                <Button Content="Сбросить настройки" Style="{StaticResource GhostButton}"
-                                        Foreground="{StaticResource ErrBrush}" Width="170"
+                                <Button Content="Сбросить настройки" Style="{DynamicResource GhostButton}"
+                                        Foreground="{DynamicResource ErrBrush}" Width="170"
                                         HorizontalAlignment="Left" Margin="0,14,0,0" Click="ResetSettings_Click"/>
                             </StackPanel>
                         </ScrollViewer>

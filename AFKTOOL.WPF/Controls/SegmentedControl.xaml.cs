@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using AFKTOOL.WPF.Services;
 
 namespace AFKTOOL.WPF.Controls;
 
@@ -19,6 +20,7 @@ public partial class SegmentedControl : UserControl
     public SegmentedControl()
     {
         InitializeComponent();
+        ThemeService.Changed += (_, _) => RefreshStyles();
     }
 
     public string SelectedValue

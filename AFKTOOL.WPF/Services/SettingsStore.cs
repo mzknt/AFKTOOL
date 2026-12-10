@@ -112,6 +112,7 @@ public static class SettingsStore
         settings.MouseDelay ??= "0";
         settings.Language ??= "ru";
         settings.Language = settings.Language.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "en" : "ru";
+        settings.Theme = ThemeService.Normalize(settings.Theme);
         settings.CustomPresets ??= new();
         settings.DeletedPresets ??= new();
 

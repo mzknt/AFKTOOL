@@ -1,6 +1,7 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Interop;
-using System.Windows.Media;
+using System.Windows.Shapes;
 using AFKTOOL.WPF.Services;
 
 namespace AFKTOOL.WPF;
@@ -28,11 +29,11 @@ public partial class OverlayWindow : Window
         Top = 20;
     }
 
-    public void SetStatus(string status, string big, string sub, Brush color)
+    public void SetStatus(string status, string big, string sub, string brushKey)
     {
         StatusText.Text = status;
-        StatusText.Foreground = color;
-        StatusDot.Fill = color;
+        StatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+        StatusDot.SetResourceReference(Shape.FillProperty, brushKey);
         BigTime.Text = big;
         SubText.Text = sub;
     }

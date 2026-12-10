@@ -157,6 +157,11 @@ public static class LocalizationService
         ["При автозапуске с Windows окно будет свёрнуто в панель задач"] =
             "When started with Windows, the window will be minimized to the taskbar",
         ["ИНТЕРФЕЙС"] = "INTERFACE",
+        ["Тема"] = "Theme",
+        ["Графит"] = "Graphite",
+        ["Фиолетовая"] = "Violet",
+        ["Светлая"] = "Light",
+        ["Тёмная"] = "Dark",
         ["Язык"] = "Language",
         ["СКОРО"] = "COMING SOON",
         ["Здесь появятся другие настройки."] = "More settings will appear here.",

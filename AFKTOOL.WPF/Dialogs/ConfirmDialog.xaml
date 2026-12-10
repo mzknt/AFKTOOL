@@ -6,7 +6,7 @@
         ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" Topmost="True"
         KeyDown="Window_KeyDown">
-    <Border Style="{StaticResource DialogBorder}">
+    <Border Style="{DynamicResource DialogBorder}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -14,19 +14,19 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
-                <TextBlock x:Name="TitleText" Style="{StaticResource CardText}"
+                <TextBlock x:Name="TitleText" Style="{DynamicResource CardText}"
                            FontFamily="Segoe UI Semibold" FontSize="14"
                            MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
-                <Button Style="{StaticResource PresetDeleteButton}" Content="×"
+                <Button Style="{DynamicResource PresetDeleteButton}" Content="×"
                         HorizontalAlignment="Right" VerticalAlignment="Top"
                         Click="No_Click"/>
             </Grid>
-            <TextBlock x:Name="MessageText" Grid.Row="1" Style="{StaticResource CardMutedText}"
+            <TextBlock x:Name="MessageText" Grid.Row="1" Style="{DynamicResource CardMutedText}"
                        TextWrapping="Wrap" Margin="0,12,0,0" FontSize="12"/>
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-                <Button x:Name="NoButton" Style="{StaticResource GhostButton}" Content="Нет"
+                <Button x:Name="NoButton" Style="{DynamicResource GhostButton}" Content="Нет"
                         Width="86" Click="No_Click"/>
-                <Button x:Name="YesButton" Style="{StaticResource AccentButton}" Content="Да"
+                <Button x:Name="YesButton" Style="{DynamicResource AccentButton}" Content="Да"
                         Width="86" Margin="8,0,0,0" Click="Yes_Click"/>
             </StackPanel>
         </Grid>
