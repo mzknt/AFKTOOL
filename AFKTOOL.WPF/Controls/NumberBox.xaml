@@ -13,13 +13,14 @@
                 Content="−" Width="26" Height="28" Padding="0" FontSize="13"
                 Click="Minus_Click"/>
         <TextBox x:Name="ValueBox" Grid.Column="1" Style="{StaticResource NumberTextBox}"
-                 Width="52" Height="28" Margin="4,0"
+                 Width="54" Height="28" Margin="4,0"
                  Text="{Binding Value, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                  TextChanged="ValueBox_TextChanged"/>
         <Button x:Name="PlusButton" Grid.Column="2" Style="{StaticResource GhostButton}"
                 Content="+" Width="26" Height="28" Padding="0" FontSize="13"
                 Click="Plus_Click"/>
         <TextBlock x:Name="SuffixText" Grid.Column="3" Style="{StaticResource CardMutedText}"
+                   FontFamily="Consolas" FontSize="9.5"
                    VerticalAlignment="Center" Margin="6,0,0,0"
                    Text="{Binding Suffix, ElementName=Root}" Visibility="Collapsed"/>
     </Grid>

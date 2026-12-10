@@ -3,19 +3,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Name="Root">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-            <TextBlock Text="{Binding Label, ElementName=Root}" Style="{StaticResource CardText}"/>
-            <TextBlock x:Name="HintText" Text="{Binding Hint, ElementName=Root}"
-                       Style="{StaticResource CardMutedText}" TextWrapping="Wrap" Margin="0,2,0,0"
-                       Visibility="Collapsed"/>
-        </StackPanel>
-        <CheckBox x:Name="Switch" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"
-                  VerticalAlignment="Center" Margin="12,0,0,0"
-                  IsChecked="{Binding IsChecked, ElementName=Root, Mode=TwoWay}"
-                  Checked="Switch_OnChecked" Unchecked="Switch_OnUnchecked"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Label, ElementName=Root}" Style="{StaticResource CardText}"/>
+                <TextBlock x:Name="HintText" Text="{Binding Hint, ElementName=Root}"
+                           Style="{StaticResource CardMutedText}" TextWrapping="Wrap" Margin="0,2,0,0"
+                           Visibility="Collapsed"/>
+            </StackPanel>
+            <CheckBox x:Name="Switch" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}"
+                      VerticalAlignment="Center" Margin="12,0,0,0"
+                      IsChecked="{Binding IsChecked, ElementName=Root, Mode=TwoWay}"
+                      Checked="Switch_OnChecked" Unchecked="Switch_OnUnchecked"/>
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource Rule}" Margin="0,9,0,0"/>
     </Grid>
 </UserControl>

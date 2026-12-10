@@ -370,8 +370,8 @@ public static class NativeMethods
             var enabled = 1;
             DwmSetWindowAttribute(hwnd, 20, ref enabled, sizeof(int));
             DwmSetWindowAttribute(hwnd, 19, ref enabled, sizeof(int));
-            var caption = 0x00140F0D; // COLORREF #0D0F14
-            var text = 0x00F8F1EE;    // COLORREF #EEF1F8
+            var caption = 0x000C0F0E; // COLORREF #0E0F0C
+            var text = 0x00DCE7E9;    // COLORREF #E9E7DC
             DwmSetWindowAttribute(hwnd, 35, ref caption, sizeof(int));
             DwmSetWindowAttribute(hwnd, 36, ref text, sizeof(int));
         }

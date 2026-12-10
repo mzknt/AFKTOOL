@@ -66,8 +66,8 @@ public partial class MainWindow : Window
     private IntPtr _prevFg;
     private bool _wasMin;
 
-    private double _normalWidth = 800;
-    private double _normalHeight = 690;
+    private double _normalWidth = 860;
+    private double _normalHeight = 720;
     private bool _startMinimized;
 
     private double Now => _clock.Elapsed.TotalSeconds;
@@ -312,6 +312,24 @@ public partial class MainWindow : Window
         // окно не перехватывает клавиши — они нужны игре
     }
 
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+        {
+            DragMove();
+        }
+    }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         if (msg == NativeMethods.WM_HOTKEY)
@@ -433,10 +451,11 @@ public partial class MainWindow : Window
         _compact = compact;
         RightPanel.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         PresetsPanel.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
-        Width = compact ? 360 : _normalWidth;
-        Height = compact ? 470 : _normalHeight;
+        Width = compact ? 380 : _normalWidth;
+        Height = compact ? 390 : _normalHeight;
         Topmost = compact || AlwaysOnTopSwitch.IsChecked == true;
         CompactButton.Content = LocalizationService.Tr(compact ? "Развернуть" : "Компактно");
+        TaglineText.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         _settings.Mini = compact;
         UpdateAdminBar();
     }

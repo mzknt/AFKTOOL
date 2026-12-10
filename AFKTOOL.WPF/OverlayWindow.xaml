@@ -6,8 +6,8 @@
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
         Topmost="True" WindowStartupLocation="Manual"
         SourceInitialized="Window_SourceInitialized">
-    <Border Background="#D9171B24" BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="1" CornerRadius="12" Padding="12,9">
+    <Border Background="#E8151612" BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1" CornerRadius="2" Padding="12,9">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -15,15 +15,15 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0" Orientation="Horizontal">
-                <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="{StaticResource MutedBrush}"
+                <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource MutedBrush}"
                          VerticalAlignment="Center" Margin="0,0,7,0"/>
                 <TextBlock x:Name="StatusText" Text="Готов к запуску" Style="{StaticResource StatusText}"
-                           FontSize="11"/>
+                           FontSize="10.5"/>
             </StackPanel>
             <TextBlock x:Name="BigTime" Grid.Row="1" Text="00:00" Style="{StaticResource BigTimeText}"
-                       FontSize="23" Margin="0,2,0,0"/>
+                       FontSize="24" Margin="0,2,0,0"/>
             <TextBlock x:Name="SubText" Grid.Row="2" Text="таймер не запущен"
-                       Style="{StaticResource HintText}" FontSize="10"
+                       Style="{StaticResource HintText}" FontSize="9.5"
                        TextTrimming="CharacterEllipsis" MaxWidth="180"/>
         </Grid>
     </Border>

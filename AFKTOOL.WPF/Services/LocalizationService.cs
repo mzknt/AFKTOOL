@@ -15,6 +15,9 @@ public static class LocalizationService
     {
         // Шапка и общее
         ["анти-AFK помощник · v3.0"] = "anti-AFK helper · v3.0",
+        ["СОСТОЯНИЕ"] = "STATUS",
+        ["Изменить горячую клавишу"] = "Change hotkey",
+        ["Свернуть"] = "Minimize",
         ["Компактно"] = "Compact",
         ["Развернуть"] = "Expand",
         ["Нет прав администратора — игра может игнорировать нажатия"] =
