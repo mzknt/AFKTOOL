@@ -414,7 +414,7 @@
 
     <Style x:Key="NumberTextBox" TargetType="TextBox" BasedOn="{StaticResource DarkTextBox}">
         <Setter Property="TextAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="4,5"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="FontSize" Value="12"/>
     </Style>
 
