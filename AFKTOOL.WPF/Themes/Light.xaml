@@ -57,7 +57,7 @@
     <SolidColorBrush x:Key="DisabledBrush" Color="{StaticResource DisabledColor}"/>
 
     <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
-    <FontFamily x:Key="MonoFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="MonoFont">Consolas</FontFamily>
 
     <!-- ============================================================
          Typography

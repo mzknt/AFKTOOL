@@ -51,64 +51,72 @@
     <SolidColorBrush x:Key="DisabledBrush" Color="{StaticResource DisabledColor}"/>
 
     <!-- ╨в╨╡╨║╤Б╤В╨╛╨▓╤Л╨╡ ╤Б╤В╨╕╨╗╨╕ -->
+    <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="MonoFont">Consolas</FontFamily>
+
     <Style x:Key="BrandText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="17"/>
     </Style>
     <Style x:Key="TagText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="10"/>
     </Style>
     <Style x:Key="CardText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="12.5"/>
     </Style>
     <Style x:Key="CardMutedText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="10.5"/>
     </Style>
     <Style x:Key="SectionText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="FontSize" Value="10"/>
     </Style>
     <Style x:Key="HintText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="10.5"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="LineHeight" Value="15"/>
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
     </Style>
     <Style x:Key="ErrorText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource ErrBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="10.5"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
     <Style x:Key="BigTimeText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="34"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="40"/>
     </Style>
     <Style x:Key="StatusText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12"/>
     </Style>
     <Style x:Key="PresetTitleText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="11.5"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
     </Style>
     <Style x:Key="PresetSubText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="9.5"/>
         <Setter Property="HorizontalAlignment" Value="Right"/>
         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
     </Style>
@@ -127,8 +135,9 @@
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="12,8"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="11.5"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -163,7 +172,7 @@
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
         <Setter Property="Foreground" Value="White"/>
-        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Padding" Value="14,11"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -213,7 +222,7 @@
 
     <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
         <Setter Property="Background" Value="{StaticResource FieldBrush}"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="11.5"/>
         <Setter Property="Padding" Value="10,6"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -251,6 +260,7 @@
     <Style x:Key="PresetCardButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
         <Setter Property="Height" Value="42"/>
         <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Background" Value="{StaticResource FieldBrush}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -307,7 +317,7 @@
     <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
         <Setter Property="Height" Value="30"/>
         <Setter Property="Padding" Value="6,4"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontSize" Value="10.5"/>
         <Setter Property="Background" Value="{StaticResource FieldBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
         <Setter Property="Margin" Value="2,0"/>
@@ -407,7 +417,7 @@
         <Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/>
         <Setter Property="SelectionBrush" Value="{StaticResource AccentBrush}"/>
         <Setter Property="Padding" Value="8,6"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
@@ -415,6 +425,7 @@
     <Style x:Key="NumberTextBox" TargetType="TextBox" BasedOn="{StaticResource DarkTextBox}">
         <Setter Property="TextAlignment" Value="Center"/>
         <Setter Property="Padding" Value="4,0"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
         <Setter Property="FontSize" Value="12"/>
     </Style>
 
@@ -530,7 +541,7 @@
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="8,5"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="MaxDropDownHeight" Value="280"/>
         <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboBoxItem}"/>
@@ -618,8 +629,9 @@
     <Style x:Key="TabItemStyle" TargetType="TabItem">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
         <Setter Property="Background" Value="{StaticResource BgSoftBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="11.5"/>
         <Setter Property="Padding" Value="16,9"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -665,7 +677,11 @@
     </Style>
 
     <!-- Дополнительные ресурсы для нового макета -->
-    <Style x:Key="MonoText" TargetType="TextBlock" BasedOn="{StaticResource CardText}"/>
+    <Style x:Key="MonoText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
 
     <Style x:Key="Rule" TargetType="Border">
         <Setter Property="Height" Value="1"/>
@@ -686,8 +702,8 @@
         <Setter Property="Height" Value="30"/>
         <Setter Property="MinWidth" Value="84"/>
         <Setter Property="Padding" Value="10,4"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="13"/>
     </Style>
 
     <Style x:Key="WindowButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
@@ -720,6 +736,17 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar" BasedOn="{StaticResource DarkScrollBar}"/>
+    <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="{StaticResource Card2Brush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,5"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="10.5"/>
     </Style>
 
 </ResourceDictionary>
